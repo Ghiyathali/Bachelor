@@ -11,6 +11,8 @@ const { credentialStore } = require('./credentials.cjs')
 const { loadBundledCredentials, resolveCredentials } = require('./bootstrap.cjs')
 
 const isDevelopment = !app.isPackaged
+// In development Electron would show its own logo, so use the Pangaea icon instead.
+const devIcon = path.join(__dirname, '..', 'build', 'icon.png')
 // Installed app: keep its data (saved settings, API port) in a fixed "Pangaea" folder.
 if (!isDevelopment) {
   app.setName('Pangaea')
@@ -80,6 +82,8 @@ function createWindow() {
   const window = new BrowserWindow({
     width: 1000,
     height: 700,
+    // Packaged builds get the icon from electron-builder; in development it is set here.
+    ...(isDevelopment ? { icon: devIcon } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -177,6 +181,7 @@ app.on('second-instance', () => {
 })
 
 if (hasInstanceLock) app.whenReady().then(async () => {
+  if (isDevelopment) app.dock?.setIcon(devIcon)
   if (!isDevelopment) {
     let credentials
     try {
