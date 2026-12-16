@@ -4,7 +4,8 @@
 module.exports = {
   appId: 'org.pangaea.desktop',
   productName: 'Pangaea',
-  directories: { output: 'release' },
+  // App icons live in build/ (icon.icns for macOS, icon.ico for Windows), generated from icon.png.
+  directories: { output: 'release', buildResources: 'build' },
   files: ['electron/**/*', 'package.json'],
   extraResources: [
     { from: 'build/server', to: 'server', filter: ['**/*', '!**/.env*', '!**/appsettings.Local.json', '!**/appsettings.Development.json'] },
@@ -15,9 +16,11 @@ module.exports = {
   mac: {
     target: 'dmg',
     category: 'public.app-category.productivity',
+    icon: 'build/icon.icns',
   },
   win: {
     target: 'nsis',
+    icon: 'build/icon.ico',
     artifactName: '${productName}-${version}-win-${arch}-setup.${ext}',
   },
   nsis: { oneClick: false, allowToChangeInstallationDirectory: true },
