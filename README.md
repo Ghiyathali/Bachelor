@@ -2,6 +2,26 @@
 
 Dashboard application (Electron + React) for desktop with a backend consisting of an ASP.NET REST API and PostgreSQL database.
 
+## What the app does
+
+Pangaea is made for Pangaea Youth Network (PYN). PYN holds a lot of events, but it has been hard for them to see how the events actually go and what the participants think of them. The app collects this in one place.
+
+After an event, participants scan a QR code and fill out a short feedback form on their phone. The form is anonymous, so we do not save who wrote what. The answers then show up in the desktop app.
+
+In the dashboard you can see:
+
+- How satisfied participants were with the events
+- Attendance, including walk-ins that are entered by hand
+- How things develop over time
+- Which types of events work best
+- How many participants come back
+- Where participants heard about the event
+- An estimate of how many will show up to a planned event
+
+Events and sign-ups are copied from PYN's own database with the sync button, so nobody has to type them in twice. The numbers can be exported as an impact report (SVG, PDF or CSV), which PYN can use when they apply for funding or report to partners.
+
+There are four roles: Admin, Event Manager, Marketing Manager and Standard User. What each role is allowed to do is described in [PERMISSIONS.md](PERMISSIONS.md).
+
 ## Download
 
 | Platform | Installer |
